@@ -1,0 +1,24 @@
+# Registro técnico - Fleetflow
+
+## Base de datos con Gemini
+- Prompt: "Crea un script SQL para MySQL de la base de datos fleetflow con las tablas vehiculos (id autoincremental como clave primaria, matrícula como unique, modelo, kilómetros, estado activo/en_taller, coste_acumulado y fecha de creación) y mantenimientos (vinculada a vehiculos, id autoincremental como clave primaria, tipo (itv, averia, ruedas, aceite), descripción, coste, indicador de si deja en taller y fecha de registro), junto con un trigger AFTER INSERT en mantenimientos que sume el coste a vehiculos.coste_acumulado y cambie el estado a en_taller cuando corresponda."
+
+## Base de datos MySQL y Trigger
+- Contexto/Objetivo: Cargar el esquema relacional 'fleetflow' ('vehiculos', 'mantenimientos', y 'trg_after_insert_mantenimiento') en MySQL (XAMMP) y verificar la automatización de estado y costes. 
+- Revisión y pruebas: Se importó 'database/schema.sql' en phpMyAdmin y se insertaron registros de prueba en 'mantenimientos'. Al insertar varias veces por error, se limpiaron duplicados y se comprobó que en 'vehiculos', el vehiculo (id=1) pasó a 'en_taller' y 'coste_acumulado' cambió a '250.00'. 
+- Decisión / Ajuste propio: Dejar 'id' vacío ('AUTO_INCREMENT') al insertar desde phpMyAdmin y validar el estado final en ´vehiculos´ antes de pasar a la API. 
+
+## Estructura de repositorio, ramas y seguridad 
+- Contexto/Objetivo: Organizar el repositorio local y remoto en GitHub para trabajar de forma aislada al 'main', manteniendo el código limpio. 
+- Rama 'feature/bd-y-api'
+- '.gitignore' en la raíz para que las reglas excluyan a todas las subcarpetas ('node_modules/', '.env' y '*.log') y no subir a GitHub información sensible.
+
+## Entorno Node.js 
+- Contexto / Objetivo: Preparar 'backend/' con Node.js, dependencias ('express', 'mysql2', 'dotenv', 'cors'), '.env' y 'server.js'.
+- Revisión y pruebas: Se comprobaron las versiones de Node.js y npm, se configuró la conexión con MySQL y se probaron las rutas '/api/health', '/api/vehiculos' y '/api/mantenimientos' en 'http://localhost:3000'.
+- Decisión / Ajuste propio: Verificar siempre 'git status' y la URL remota antes de hacer 'push' y confirmar 'node -v' / 'npm -v' antes de inicializar 'backend/'.   
+
+## API REST en Express y publicación en GitHub
+- Contexto / Objetivo: Exponer los endpoints del primer prototipo funcional sobre 'localhost:3000' y respaldar el código en la rama 'feature/bd-y-api'.
+- Revisión y pruebas: Se verificó la respuesta JSON de la API, el alta de registros y la actualización automática en 'vehiculos' disparada desde MySQL al insertar en 'mantenimientos'; posteriormente se realizó 'commit' y 'push' a 'origin/feature/bd-y-api'.
+- Decisión / Ajuste propio: Mantener '.env' y 'node_modules/' fuera del repositorio mediante '.gitignore' y documentar el prototipo con capturas de 'localhost:3000' y phpMyAdmin junto con el enlace a GitHub.
