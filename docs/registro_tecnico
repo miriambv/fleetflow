@@ -22,3 +22,5 @@
 - Contexto / Objetivo: Exponer los endpoints del primer prototipo funcional sobre 'localhost:3000' y respaldar el código en la rama 'feature/bd-y-api'.
 - Revisión y pruebas: Se verificó la respuesta JSON de la API, el alta de registros y la actualización automática en 'vehiculos' disparada desde MySQL al insertar en 'mantenimientos'; posteriormente se realizó 'commit' y 'push' a 'origin/feature/bd-y-api'.
 - Decisión / Ajuste propio: Mantener '.env' y 'node_modules/' fuera del repositorio mediante '.gitignore' y documentar el prototipo con capturas de 'localhost:3000' y phpMyAdmin junto con el enlace a GitHub.
+
+
